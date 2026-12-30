@@ -223,6 +223,34 @@ h1 > span { color: var(--accent); }
   gap: 4%;
 }
 .bio p + p { margin-top: .85rem; }
+.hero:not(:first-child) { border-top: 1px solid var(--line); }
+#qualifications { padding-bottom: 2.5rem; }
+#qualifications:first-child { padding-top: 2.5rem; }
+.qualifications {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(25%, 1fr));
+  row-gap: 1.6rem;
+  margin: 0;
+  text-align: center;
+}
+.qualifications > div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  padding-inline: .6rem;
+  overflow-wrap: anywhere;
+}
+.qualifications > div:not(:nth-child(4n + 1)) { border-left: 1px solid var(--rim); }
+.qualifications dt { font-size: .94rem; line-height: 1.4; }
+.qualifications dd {
+  margin: 0 0 .35rem;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -.035em;
+  color: var(--accent);
+}
+#about + #qualifications { margin-left: 29%; }
 .offering + .offering { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.5rem; }
 .offering h3 { display: flex; align-items: center; gap: .6rem; }
 .offering svg { color: var(--accent); width: 1.45rem; height: 1.45rem; }
@@ -314,6 +342,7 @@ footer { border-top: 1px solid var(--line); }
   .hero { column-gap: 4%; }
   .intro { font-size: 1.0625rem; }
   .section { grid-template-columns: 23% minmax(0, 1fr); }
+  #about + #qualifications { margin-left: 27%; }
   h2 { font-size: 1.65rem; }
   .rates { padding: 1.15rem; gap: 1rem; }
   .rates > div + div { padding-left: 1rem; }
@@ -337,6 +366,11 @@ footer { border-top: 1px solid var(--line); }
   .section, .booking { padding-block: 1.8rem; }
   .section { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .bio { font-size: 1rem; }
+  #about + #qualifications { margin-left: 0; }
+  #qualifications { padding-bottom: 1.8rem; }
+  #qualifications .qualifications { grid-template-columns: repeat(auto-fit, minmax(50%, 1fr)); }
+  .qualifications > div:nth-child(odd) { border-left: 0; }
+  .qualifications > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .scheduler { height: clamp(34rem, 78svh, 48rem); }
 }
 @media (max-width: 33rem) {
@@ -353,7 +387,7 @@ footer { border-top: 1px solid var(--line); }
   h1, h1 > span, h2, h3, strong, a, .eyebrow, .intro, .button, .monogram,
   .monogram span, .marked::after, .section, .offering, .offering svg, .topics,
   .topics li::marker, .timeline li::before, .timeline li::after, .organization,
-  .rates, .rates > div, .booking, .scheduler {
+  .rates, .rates > div, .booking, .scheduler, .qualifications dd, .qualifications > div {
     transition: color .28s ease, background-color .28s ease, border-color .28s ease,
                 outline-color .28s ease, box-shadow .28s ease;
   }
