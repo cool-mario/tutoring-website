@@ -1,0 +1,76 @@
+# Aidan Chan — Tutoring
+
+A single static page for private science tutoring and academic coaching. It works with plain HTML, CSS and JavaScript. The default version uses the AC illustration and accepts consultation requests by email. There is no build step or booking backend.
+
+## Preview locally
+
+Open `index.html` directly, or run this command in the project folder with Python 3 installed.
+
+```sh
+python3 -m http.server 8077 --bind 127.0.0.1
+```
+
+Visit [the local preview](http://127.0.0.1:8077/). Use the server for testing theme persistence and the calendar. Press Control+C in the server terminal to stop it. If port 8077 is already in use by the preview, just visit the link.
+
+## Edit the content
+
+The page text is in [index.html](index.html). Search for the following markers.
+
+| Change | Where to edit |
+| --- | --- |
+| Introduction | `class="intro"` |
+| Biography | `id="about"` |
+| Subjects and coaching | `id="services"` contains two lists with `class="topics"`. Use one `<li>` per item. |
+| Teaching experience | `class="timeline"` contains one `<li>…</li>` per role. Copy, edit, remove or reorder entire entries. |
+| Online price and session format | `id="rates"` contains the price, consultation and Bay Area wording. |
+| Contact email | Replace every occurrence of `aidanchandds@gmail.com` in this file. Keep the booking link’s subject text. |
+| Search and sharing | Edit the title, description and Open Graph tags in `<head>`. |
+
+To show a date range, insert a paragraph directly after the organization within the relevant timeline entry. Omit it while dates are unknown.
+
+```html
+<p class="dates">Start month and year – End month and year</p>
+```
+
+[styles.css](styles.css) contains the color settings and responsive layouts. The theme follows the device until the visitor makes a choice. The page saves only that choice in local storage under `aidan-tutoring-theme`. Navigation and email still work if JavaScript is disabled.
+
+## Add Aidan’s photo
+
+1. Export a square, compressed portrait, ideally 800 × 800 pixels, with location metadata removed. Save it as `assets/aidan.webp`.
+2. Find the comment beginning `Profile photo` in `index.html`. Replace the entire `<div class="portrait monogram" …>…</div>` with this element.
+
+   ```html
+   <img class="portrait" src="assets/aidan.webp" width="800" height="800"
+        alt="Aidan Chan, science tutor and academic coach">
+   ```
+
+3. Match the file name and dimensions to the actual image. Check the crop on desktop and mobile. The reserved square keeps the text in place while the image loads.
+
+Once the public site address is known, add `og:url` in the head using the full HTTPS address. For a photo preview, add `og:image` with the full HTTPS URL of an approved image and `og:image:alt` with a description. Leave these image tags out until the image is approved.
+
+## Connect Google Calendar
+
+1. Set up a 15-minute consultation appointment schedule. Review its public name, profile photo, availability, time zone and meeting details.
+2. In Google Calendar on a computer, find the consultation under **Booking pages**. Copy its public link with **Copy link**.
+3. Open the same page’s **Options → Sharing options → Website embed**. Choose the single consultation page if offered. Select **Inline booking page** and copy the embed code. See [Google’s instructions](https://support.google.com/calendar/answer/10733297?hl=en).
+4. In [script.js](script.js), fill the two empty strings at the top. Keep the quotes around each value.
+
+   | Setting | Value |
+   | --- | --- |
+   | `bookingEmbedUrl` | Only the HTTPS URL between the quotation marks of the iframe’s `src` attribute. Keep its query parameters. Replace HTML-encoded `&amp;` with `&` in the JavaScript string. |
+   | `bookingPageUrl` | The public booking link copied in step 2. |
+
+The page already includes a responsive iframe. Keep private calendar links, credentials and API keys out of the project. Both settings must be filled before the iframe loads. Clearing either restores the email-only message.
+
+5. Refresh the preview and select **Book a free consultation**. Confirm the correct schedule appears. Test the separate Google Calendar link, email option and a complete booking on a phone and a desktop while signed out of the owner account. Cancel any test appointment afterward.
+
+The initial site requests only local files. Once connected, Google serves the booking interface and handles appointment details. The email option stays available if the calendar is blocked.
+
+## Deploy to GitHub Pages after approval
+
+1. Review the content, contact address, photo choice and consultation flow. Leave the site local until Aidan approves publication.
+2. In a GitHub repository, put `index.html`, `styles.css`, `script.js` and the entire `assets/` folder at the root of the `main` branch. The README is optional. Keep unrelated files and private material out of the repository.
+3. Open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**. Select **main** and **/(root)**, then save. See [GitHub’s publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+4. Visit the published URL shown by GitHub. Check both themes, all five navigation links, the consultation button, email links, images and any connected scheduler on a phone and a desktop. Verify the social preview once its public URLs are configured.
+
+Changes pushed to the selected publishing branch will update the live site.

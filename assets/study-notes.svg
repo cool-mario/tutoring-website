@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" fill="none" stroke="#367e80" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="star" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z"/>
+  </defs>
+  <!-- Paths around the monogram -->
+  <g stroke-dasharray="4 6" stroke-width="1.6" opacity=".63">
+    <path d="M130 66Q180 28 236 58M302 129q33 56-1 109M235 300q-55 31-109 0M61 222q-25-38-3-83"/>
+  </g>
+  <!-- Double helix -->
+  <g transform="translate(76 79) rotate(38)">
+    <path stroke="#68a9a6" stroke-width="1.8" d="M-13-44h26m-10 7H-3m-4 8H7m-20 7h26m-28 8h30m-26 8h22M-7 7H7m-20 7h26m-27 8h28m-24 7h20M-2 37h4m-13 7h22"/>
+    <path d="M-16-50C-17-30 16-36 16-17S-16-1-16 18 16 33 16 51M16-50C17-30-16-36-16-17S16-1 16 18-16 33-16 51"/>
+  </g>
+  <!-- Molecule -->
+  <g transform="translate(281 79) rotate(14)">
+    <path d="m0-26 23 13v26L0 26l-23-13v-26ZM-23-13l-22-12M23-13l21-13M0 26v22M0-26v-16M23 13l21 12"/>
+    <g fill="#a0d6cb">
+      <circle cy="-26" r="5"/><circle cx="23" cy="-13" r="5"/>
+      <circle cx="23" cy="13" r="5"/><circle cy="26" r="5"/>
+      <circle cx="-23" cy="-13" r="5"/><circle cx="-23" cy="13" r="5"/>
+    </g>
+    <g fill="#f5fcfb">
+      <circle cx="-45" cy="-25" r="4"/><circle cx="44" cy="-26" r="4"/>
+      <circle cy="48" r="4"/><circle cy="-42" r="4"/><circle cx="44" cy="25" r="4"/>
+    </g>
+  </g>
+  <!-- Flask -->
+  <g transform="translate(76 279) rotate(-13)">
+    <path d="M-21 7q10-6 21-1t21 0l12 23q4 9-7 9h-52q-11 0-7-9Z" stroke="none" fill="#98d7cd"/>
+    <path d="M-10-28v20l-23 37q-5 10 7 10h52q12 0 7-10L10-8v-20M-10-28q-7 0-6-6h32q1 6-6 6ZM-19 7q8-6 19-1t19 0M-10-18h7m-7 6h4"/>
+    <g stroke-width="1.6">
+      <circle cx="-7" cy="14" r="3"/><circle cx="5" cy="26" r="3.6"/><circle cx="12" cy="14" r="1.5"/>
+      <circle cx="2" cy="-46" r="3"/><circle cx="-9" cy="-55" r="4.5"/>
+    </g>
+  </g>
+  <!-- Open notebook -->
+  <g transform="translate(281 284) rotate(12)">
+    <path d="M-38-18h-6v48q22-4 39 1 5 6 10 0 17-5 39-1v-48h-6" fill="#9ed6cc"/>
+    <path d="M0-17Q-14-26-38-25v48Q-14 21 0 30q14-9 38-7v-48Q14-26 0-17v47" fill="#f4fcf8"/>
+    <path d="M-30-13q12-1 22 4m-22 5q12-1 22 4m-22 5q12-1 17 2m43-20q-12-1-22 4m22 5Q18-5 8 0m22 5Q18 4 8 9" stroke-width="1.6"/>
+  </g>
+  <g stroke-width="1.6">
+    <use href="#star" x="127" y="104"/><use href="#star" x="319" y="207"/>
+    <use href="#star" x="205" y="277"/><use href="#star" x="37" y="225"/>
+    <path d="M158 29h10m-5-5v10M76 165h12m-6-6v12M274 166h12m-6-6v12m-146 96h10m-5-5v10"/>
+  </g>
+  <g fill="#529c99" stroke="none">
+    <circle cx="35" cy="105" r="3"/><circle cx="206" cy="79" r="3"/>
+    <circle cx="327" cy="120" r="2.8"/><circle cx="262" cy="234" r="3"/>
+    <circle cx="156" cy="333" r="2.8"/><circle cx="88" cy="208" r="2.6"/>
+  </g>
+</svg>
