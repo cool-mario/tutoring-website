@@ -339,7 +339,12 @@ h1 > span { color: var(--accent); }
   color-scheme: light;
   box-shadow: 0 0 0 1px var(--line);
 }
-.booking:target .scheduler { box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px var(--paper); }
+:where(.booking:target) .scheduler { box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px var(--paper); }
+/* The filter also inverts the shadow, so omit both rings in dark mode. */
+[data-theme="dark"] .scheduler {
+  filter: invert(.88) hue-rotate(180deg) saturate(.85);
+  box-shadow: none;
+}
 .booking:focus { outline: none; }
 footer { border-top: 1px solid var(--line); }
 .footer-inner { justify-content: space-between; flex-wrap: wrap; padding-block: 1rem; font-size: .93rem; }

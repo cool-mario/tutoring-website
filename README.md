@@ -34,17 +34,13 @@ To show a date range, insert a paragraph directly after the organization within 
 
 [styles.css](styles.css) contains the color settings and responsive layouts. The theme follows the device until the visitor makes a choice. The page saves only that choice in local storage under `aidan-tutoring-theme`. Navigation and email still work if JavaScript is disabled.
 
-## Add Aidan’s photo
+## Update Aidan’s photo
 
-1. Export a square, compressed portrait, ideally 800 × 800 pixels, with location metadata removed. Save it as `assets/aidan.webp`.
-2. Find the comment beginning `Profile photo` in `index.html`. Replace the entire `<div class="portrait monogram" …>…</div>` with this element.
+In the local editor, open **Introduction → Edit crop**. Drag the photo or use the sliders to frame it. **Reset** shows the widest square. Choose **Use photo** to preview the result, then **Save changes**. Use **Change photo** to select a different JPEG, PNG or WebP file.
 
-   ```html
-   <img class="portrait" src="assets/aidan.webp" width="800" height="800"
-        alt="Aidan Chan, science tutor and academic coach">
-   ```
+The site uses the 800 × 800 JPEG at `assets/editor-portrait.jpg`. The editor keeps the wider image and framing in the Git-ignored `_editor/.portraits/` folder. Keep this folder on your Mac for future adjustments. On a fresh clone, select the original photo again to zoom out beyond the saved square.
 
-3. Match the file name and dimensions to the actual image. Check the crop on desktop and mobile. The reserved square keeps the text in place while the image loads.
+Without the editor, replace the JPEG with a square, compressed photo stripped of location metadata. Update the `alt` text on `img.portrait` in `index.html` as needed. Check the result on desktop and mobile.
 
 Once the public site address is known, add `og:url` in the head using the full HTTPS address. For a photo preview, add `og:image` with the full HTTPS URL of an approved image and `og:image:alt` with a description. Leave these image tags out until the image is approved.
 
