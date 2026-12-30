@@ -1,6 +1,6 @@
 # Aidan Chan — Tutoring
 
-A single static page for private science tutoring and academic coaching. It works with plain HTML, CSS and JavaScript. The default version uses the AC illustration and accepts consultation requests by email. There is no build step or booking backend.
+A single static page for private science tutoring and academic coaching. It works with plain HTML, CSS and JavaScript. Visitors can schedule a free 20-minute consultation through Google Calendar or request one by email. There is no build step or booking backend.
 
 ## Preview locally
 
@@ -48,23 +48,15 @@ To show a date range, insert a paragraph directly after the organization within 
 
 Once the public site address is known, add `og:url` in the head using the full HTTPS address. For a photo preview, add `og:image` with the full HTTPS URL of an approved image and `og:image:alt` with a description. Leave these image tags out until the image is approved.
 
-## Connect Google Calendar
+## Update Google Calendar
 
-1. Set up a 15-minute consultation appointment schedule. Review its public name, profile photo, availability, time zone and meeting details.
-2. In Google Calendar on a computer, find the consultation under **Booking pages**. Copy its public link with **Copy link**.
-3. Open the same page’s **Options → Sharing options → Website embed**. Choose the single consultation page if offered. Select **Inline booking page** and copy the embed code. See [Google’s instructions](https://support.google.com/calendar/answer/10733297?hl=en).
-4. In [script.js](script.js), fill the two empty strings at the top. Keep the quotes around each value.
+The booking section in [index.html](index.html) embeds the public **Free Tutoring Consultation** schedule. Google hosts the booking interface and handles appointment details. Visitors can also open the schedule in a new tab or email Aidan.
 
-   | Setting | Value |
-   | --- | --- |
-   | `bookingEmbedUrl` | Only the HTTPS URL between the quotation marks of the iframe’s `src` attribute. Keep its query parameters. Replace HTML-encoded `&amp;` with `&` in the JavaScript string. |
-   | `bookingPageUrl` | The public booking link copied in step 2. |
+To switch schedules, find `id="book"` and update both URLs.
 
-The page already includes a responsive iframe. Keep private calendar links, credentials and API keys out of the project. Both settings must be filled before the iframe loads. Clearing either restores the email-only message.
-
-5. Refresh the preview and select **Book a free consultation**. Confirm the correct schedule appears. Test the separate Google Calendar link, email option and a complete booking on a phone and a desktop while signed out of the owner account. Cancel any test appointment afterward.
-
-The initial site requests only local files. Once connected, Google serves the booking interface and handles appointment details. The email option stays available if the calendar is blocked.
+1. Set the iframe’s `src` to the URL from Google Calendar’s **Inline booking page** embed. Keep the embed query string, including `?gv=true`.
+2. Set the `href` on `id="booking-link"` to the public booking page URL. The current link uses the same schedule address without the embed query string. See [Google’s sharing instructions](https://support.google.com/calendar/answer/10733297?hl=en).
+3. If the duration changes, update the duration in the page metadata, introduction, rates, booking copy, iframe title and email subject. Check the schedule and direct link in a signed-out browser on desktop and mobile.
 
 ## Deploy to GitHub Pages after approval
 

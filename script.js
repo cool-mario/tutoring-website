@@ -1,8 +1,3 @@
-// Use the src from Google's inline iframe and the separate public booking link.
-// Leave both blank for email-only booking. See README.md.
-const bookingEmbedUrl = '';
-const bookingPageUrl = '';
-
 const toggle = document.querySelector('#theme-toggle');
 
 function updateToggle() {
@@ -28,11 +23,3 @@ systemTheme.addEventListener('change', () => {
 });
 updateToggle();
 toggle.hidden = false;
-
-if (bookingEmbedUrl && bookingPageUrl) {
-  const calendar = document.querySelector('#calendar');
-  calendar.querySelector('iframe').src = bookingEmbedUrl;
-  document.querySelector('#booking-link').href = bookingPageUrl;
-  document.querySelector('#email-booking').hidden = true;
-  calendar.hidden = false;
-}
