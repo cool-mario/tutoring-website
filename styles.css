@@ -241,7 +241,7 @@ h1 > span { color: var(--accent); }
   overflow-wrap: anywhere;
 }
 .qualifications > div:not(:nth-child(4n + 1)) { border-left: 1px solid var(--rim); }
-.qualifications dt { font-size: .94rem; line-height: 1.4; }
+.qualifications dt { font-size: .94rem; line-height: 1.4; text-wrap: balance; }
 .qualifications dd {
   margin: 0 0 .35rem;
   font-size: clamp(1.65rem, 3vw, 2.2rem);
@@ -306,6 +306,8 @@ h1 > span { color: var(--accent); }
 .price strong { font-size: 2.6rem; letter-spacing: -.045em; line-height: 1.1; }
 .in-person { margin-top: 1rem; }
 .booking h2 { margin-bottom: .6rem; }
+.session-format { max-width: 72ch; margin-bottom: .8rem; font-size: 1rem; }
+.session-format:empty { display: none; }
 .booking-info {
   display: flex;
   align-items: center;
@@ -315,7 +317,9 @@ h1 > span { color: var(--accent); }
   margin-bottom: .75rem;
 }
 .booking a { display: inline-flex; align-items: center; min-height: 44px; }
+.booking-info p { text-wrap: balance; }
 .booking-email, #booking-link { font-size: .95rem; }
+#booking-link::after { content: "↗"; margin-left: .4rem; }
 .booking-email { margin-top: .75rem; }
 .scheduler {
   display: block;
@@ -338,6 +342,10 @@ footer { border-top: 1px solid var(--line); }
   .header-inner, nav { gap: 1rem; }
   .wordmark { font-size: 1.2rem; }
   .wordmark span, nav a { font-size: .9rem; }
+}
+@media (min-width: 46.01rem) and (max-width: 56rem) {
+  .qualifications > div { padding-inline: .4rem; }
+  .qualifications dd { font-size: 3vw; }
 }
 @media (max-width: 56rem) {
   .wrap { width: 92%; }
@@ -374,6 +382,20 @@ footer { border-top: 1px solid var(--line); }
   #qualifications .qualifications { grid-template-columns: repeat(auto-fit, minmax(50%, 1fr)); }
   .qualifications > div:nth-child(odd) { border-left: 0; }
   .qualifications > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .booking-info { row-gap: .8rem; margin-bottom: 1.25rem; }
+  #booking-link {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+    border: 1.5px solid currentColor;
+    border-radius: .5rem;
+    padding: .6rem 1rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+  #booking-link:is(:hover, :active) { background: var(--paper); }
   .scheduler { height: clamp(34rem, 78svh, 48rem); }
 }
 @media (max-width: 33rem) {
