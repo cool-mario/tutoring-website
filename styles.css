@@ -292,18 +292,26 @@ h1 > span { color: var(--accent); }
 .organization { color: var(--accent); font-weight: 600; }
 
 /* Rates and booking */
+.rates-intro { margin-bottom: 1rem; font-size: 1rem; }
 .rates {
-  padding: 1.6rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.25rem;
+  padding: 1.45rem 1.6rem;
   border-radius: .75rem;
   border: 1px solid var(--line);
   background: var(--pale);
   font-size: .95rem;
+  overflow-wrap: anywhere;
 }
-.rates { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 1.5rem; }
-.rates > div + div { padding-left: 1.5rem; border-left: 1px solid var(--line); }
-.rates h3 { font-size: 1.0625rem; color: var(--accent); }
-.rates p { margin-top: .35rem; }
-.price strong { font-size: 2.6rem; letter-spacing: -.045em; line-height: 1.1; }
+.rates .bundle { padding-left: 1.5rem; border-left: 1px solid var(--rim); }
+.rates h3, .consultation h3 { font-size: 1.08rem; color: var(--accent); }
+.price { display: flex; align-items: baseline; flex-wrap: wrap; gap: .2rem .45rem; margin: .35rem 0; }
+.price .amount { font-size: 2.45rem; letter-spacing: -.05em; line-height: 1.2; }
+.bundle strong { color: var(--accent); }
+.bundle del { margin-inline: .25rem; font-size: 1.12rem; text-decoration-thickness: 1.5px; }
+.consultation { margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); }
+.consultation p { margin-top: .25rem; font-size: 1rem; }
 .in-person { margin-top: 1rem; }
 .booking h2 { margin-bottom: .6rem; }
 .session-format { max-width: 72ch; margin-bottom: .8rem; font-size: 1rem; }
@@ -357,7 +365,8 @@ footer { border-top: 1px solid var(--line); }
   #about + #qualifications { margin-left: 27%; }
   h2 { font-size: 1.65rem; }
   .rates { padding: 1.15rem; gap: 1rem; }
-  .rates > div + div { padding-left: 1rem; }
+  .rates .bundle { padding-left: 1rem; }
+  .price .amount { font-size: 2.15rem; }
 }
 @media (max-width: 46rem) {
   .wrap { width: calc(100% - 2.5rem); }
@@ -398,12 +407,15 @@ footer { border-top: 1px solid var(--line); }
   #booking-link:is(:hover, :active) { background: var(--paper); }
   .scheduler { height: clamp(34rem, 78svh, 48rem); }
 }
+@media (max-width: 37rem) {
+  .rates { grid-template-columns: 1fr; }
+  .rates .bundle { border-left: 0; border-top: 1px solid var(--rim); padding: 1rem 0 0; }
+}
 @media (max-width: 33rem) {
   .button { width: 100%; }
   #consult-length { text-align: center; }
-  .topics, .rates { grid-template-columns: 1fr; }
+  .topics { grid-template-columns: 1fr; }
   .topics { gap: .25rem; }
-  .rates > div + div { border-left: 0; border-top: 1px solid var(--line); padding: 1rem 0 0; }
   .footer-inner { flex-direction: column-reverse; }
   .footer-links { column-gap: 1rem; }
 }
@@ -412,7 +424,7 @@ footer { border-top: 1px solid var(--line); }
   h1, h1 > span, h2, h3, strong, a, .eyebrow, .intro, .button, .monogram,
   .monogram span, .marked::after, .section, .offering, .offering svg, .topics,
   .topics li::marker, .timeline li::before, .timeline li::after, .organization,
-  .rates, .rates > div, .booking, .scheduler, .qualifications dd, .qualifications > div {
+  .rates, .rates > div, .consultation, .booking, .scheduler, .qualifications dd, .qualifications > div {
     transition: color .28s ease, background-color .28s ease, border-color .28s ease,
                 outline-color .28s ease, box-shadow .28s ease;
   }
