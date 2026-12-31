@@ -48,7 +48,7 @@ Open **Search & sharing** in the [local editor](http://127.0.0.1:8078/#search). 
 
 With **Use my homepage photo and headline** selected, saving a new portrait, name, headline or service line also updates [the sharing image](assets/social-preview.jpg). Include the updated 1200 × 630 JPEG when committing your changes. Without the editor, update the JPEG and the Open Graph tags in `index.html` directly.
 
-The initial public URL assumes `https://cool-mario.github.io/tutoring-website/`. Confirm the address when enabling Pages. If you switch domains, change **Public website URL** and save. The editor updates the generated image URL too. After publishing, open both the site and image URLs while signed out, then try sharing the public link in iMessage and Discord.
+The public URL is [www.aidanchandds.com](https://www.aidanchandds.com/). If you switch domains, change **Public website URL** and save. The editor updates the generated image URL too. After publishing, open both the site and [sharing image](https://www.aidanchandds.com/assets/social-preview.jpg) while signed out, then try sharing the public link in iMessage and Discord.
 
 ## Connect Google Calendar
 
@@ -66,7 +66,33 @@ The page already includes a responsive iframe. Keep private calendar links, cred
 
 5. Refresh the preview and select **Book a free consultation**. Confirm the correct schedule appears. Test the separate Google Calendar link, email option and a complete booking on a phone and a desktop while signed out of the owner account. Cancel any test appointment afterward.
 
-The initial site requests only local files. Once connected, Google serves the booking interface and handles appointment details. The email option stays available if the calendar is blocked.
+Google serves the booking interface and handles appointment details. The email option stays available if the calendar is blocked.
+
+## Review traffic in Umami
+
+Open [Umami Cloud](https://cloud.umami.is/) and select the tutoring site. Use the visitor and pageview counts, approximate locations and referral sources to understand traffic. Visitor counts are estimates. One page load counts as one view, even when someone jumps between sections.
+
+| Event | What it measures |
+| --- | --- |
+| Consultation clicked | Hero consultation button |
+| Booking navigation clicked | Booking link in the header |
+| Rates viewed | At least half of the pricing block in view for a second, once per page load |
+| Calendar link clicked | Link to open the separate Google Calendar page |
+| Booking email clicked | Email link below the calendar |
+| Footer email clicked | Email link in the footer |
+
+Check Google Calendar for completed consultations. The site cannot see actions inside the Google Calendar frame. Email clicks do not confirm that someone sent a message.
+
+To compare referrals, append a tag such as `?utm_source=family&utm_medium=text` to the public homepage URL. Use group labels and keep names, emails and other personal details out of tags. The site keeps only the five standard UTM parameters and the referring origin in analytics URLs. It sends no link destinations or appointment details as event data.
+
+The tracker in `index.html` uses a public website ID. The `data-domains` list controls which HTTPS hosts can load it. Update this list and the domain in Umami if you move. Local previews, embedded pages and browsers signaling Global Privacy Control or Do Not Track are excluded. Blocking analytics leaves booking available.
+
+### Test the live site
+
+1. After deploying, open the tutoring site's **Realtime** view in Umami. In another tab, open [the tagged test link](https://www.aidanchandds.com/?utm_source=launch_test&utm_medium=manual). This counts as a real visit.
+2. Look for one pageview. Try each action in the table once without reloading. Pause at the prices for two seconds. Close any new calendar tab or email draft without booking or sending anything.
+3. Check **Events** for the six names above. Section jumps should not add pageviews. Returning to the rates section should not add another view of the prices during that page load.
+4. If nothing appears, open the browser's developer tools, select **Network**, filter for `umami` and reload. Check that the tracker loads and that the POST requests to `/api/send` succeed. An ad blocker or a browser privacy signal can prevent these requests.
 
 ## Deploy to GitHub Pages after approval
 
