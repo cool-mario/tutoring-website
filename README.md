@@ -74,12 +74,12 @@ Open [Umami Cloud](https://cloud.umami.is/) and select the tutoring site. Use th
 
 | Event | What it measures |
 | --- | --- |
-| Consultation clicked | Hero consultation button |
-| Booking navigation clicked | Booking link in the header |
-| Rates viewed | At least half of the pricing block in view for a second, once per page load |
-| Calendar link clicked | Link to open the separate Google Calendar page |
-| Booking email clicked | Email link below the calendar |
-| Footer email clicked | Email link in the footer |
+| clicked book a free consultation | Hero consultation button |
+| clicked booking in the header | Booking link in the header |
+| viewed sessions & rates | At least half of the pricing block in view for a second, once per page load |
+| clicked open booking calendar | Link to open the separate Google Calendar page |
+| clicked email me to book | Email link below the calendar |
+| clicked email address in the footer | Email link in the footer |
 
 Check Google Calendar for completed consultations. The site cannot see actions inside the Google Calendar frame. Email clicks do not confirm that someone sent a message.
 

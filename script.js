@@ -117,7 +117,7 @@ function startAnalytics() {
     if (entries.at(-1).intersectionRatio < 0.5) return;
     timer = setTimeout(() => {
       observer.disconnect();
-      track('Rates viewed');
+      track('viewed sessions & rates');
     }, 1000);
   }, { threshold: 0.5 });
   observer.observe(prices);
