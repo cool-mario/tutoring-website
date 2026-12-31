@@ -42,7 +42,13 @@ The site uses the 800 × 800 JPEG at `assets/editor-portrait.jpg`. The editor ke
 
 Without the editor, replace the JPEG with a square, compressed photo stripped of location metadata. Update the `alt` text on `img.portrait` in `index.html` as needed. Check the result on desktop and mobile.
 
-Once the public site address is known, add `og:url` in the head using the full HTTPS address. For a photo preview, add `og:image` with the full HTTPS URL of an approved image and `og:image:alt` with a description. Leave these image tags out until the image is approved.
+## Preview a shared link
+
+Open **Search & sharing** in the [local editor](http://127.0.0.1:8078/#search). Edit the shared title and description and switch between desktop and phone sizes. The sample shows how the pieces fit together. Apps may crop the image or shorten the text.
+
+With **Use my homepage photo and headline** selected, saving a new portrait, name, headline or service line also updates [the sharing image](assets/social-preview.jpg). Include the updated 1200 × 630 JPEG when committing your changes. Without the editor, update the JPEG and the Open Graph tags in `index.html` directly.
+
+The initial public URL assumes `https://cool-mario.github.io/tutoring-website/`. Confirm the address when enabling Pages. If you switch domains, change **Public website URL** and save. The editor updates the generated image URL too. After publishing, open both the site and image URLs while signed out, then try sharing the public link in iMessage and Discord.
 
 ## Connect Google Calendar
 
